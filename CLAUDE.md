@@ -94,7 +94,8 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 
 - ALWAYS name agents — `name: "role"` makes them addressable
 - ALWAYS include comms instructions in prompts — who to message, what to send
-- Spawn ALL agents in ONE message with `run_in_background: true`
+- Spawn ALL agents in ONE message with `run_in_background: true`, and only when
+  the task meets "When to Swarm" below; otherwise work directly without agents
 - After spawning, continue independent local work; wait only when a dependency
   genuinely blocks progress
 - Do not poll repeatedly — agents message back or complete automatically
@@ -110,7 +111,7 @@ SendMessage({ to: "researcher", summary: "Start", message: "[task context]" })
 - **Neural**: Enabled
 
 ```bash
-npx @claude-flow/cli@3.85.6 swarm init --topology hierarchical --max-agents 8 --strategy specialized
+npx @claude-flow/cli@3.85.6 swarm init --topology hierarchical --max-agents 15 --strategy specialized
 ```
 
 ### Agent Routing
@@ -124,7 +125,7 @@ npx @claude-flow/cli@3.85.6 swarm init --topology hierarchical --max-agents 8 --
 | Security | security-architect, auditor | hierarchical |
 
 ### When to Swarm
-- **YES**: 3+ files, new features, cross-module refactoring, API changes, security, performance
+- **YES**: 5+ files, new features, cross-module refactoring, API changes, security, performance
 - **NO**: single file edits, 1-2 line fixes, docs updates, config changes, questions
 
 ### 3-Tier Model Routing
@@ -137,14 +138,17 @@ npx @claude-flow/cli@3.85.6 swarm init --topology hierarchical --max-agents 8 --
 
 ## Memory & Learning
 
-### Before Any Task
+### Before Any Task (optional)
+The hooks already route each prompt and record results automatically. Run these
+only for complex, multi-step tasks where past patterns would help:
 ```bash
 npx @claude-flow/cli@3.85.6 memory search --query "[task keywords]" --namespace patterns
 npx @claude-flow/cli@3.85.6 hooks route --task "[task description]"
 ```
 Write the `--task` text in English, whatever language the conversation is in: `hooks route` and `hooks model-route` match English keywords.
 
-### After Success
+### After Success (optional)
+Only for reusable patterns worth remembering; skip for routine tasks.
 ```bash
 npx @claude-flow/cli@3.85.6 memory store --namespace patterns --key "[name]" --value "[what worked]"
 npx @claude-flow/cli@3.85.6 hooks post-task --task-id "[id]" --success true --store-results true
@@ -189,8 +193,8 @@ Any string works as a custom agent type.
 
 ## Build & Test
 
-- ALWAYS run tests after code changes
-- ALWAYS verify build succeeds before committing
+- When a `package.json` exists: run tests after code changes and verify the
+  build succeeds before committing. This repository has none yet.
 
 ```bash
 npm run build && npm test
@@ -224,6 +228,7 @@ npx @claude-flow/cli@3.85.6 phone devices                # list phones; phone re
 - The MCP tools `phone_status`, `phone_setup`, `phone_daemon`, `phone_pair`, `phone_devices` and `phone_revoke` do the same and can pair phones, including with full access when the daemon runs with `--full`.
 - Pairing codes, QR codes and pairing links are credentials: never echo, log or paste them. `phone_pair` shows the QR in a window or a file, never in its output.
 - Full access means the phone can run any command on this computer as you. Revoke phones you no longer use.
+- NEVER run `phone setup`, `phone pair` or `phone daemon start` (CLI or MCP), and never use `--full`, unless the user explicitly asks for it in this conversation.
 
 ## Setup
 

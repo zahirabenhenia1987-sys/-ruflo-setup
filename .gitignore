@@ -25,3 +25,12 @@
 .claude-flow/swarm/
 .claude-flow/cost/
 .swarm/*.db-*
+# Machine-specific files (absolute paths, metrics, audit status)
+.claude-flow/memory-package.json
+.claude-flow/mods/install.json
+.claude-flow/metrics/
+.claude-flow/security/audit-status.json
+node_modules/
+*.sqlite
+*.rvf
+*.log

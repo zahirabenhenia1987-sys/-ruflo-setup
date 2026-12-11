@@ -52,8 +52,8 @@
     "deny": [
       "Read(**/.env)",
       "Read(**/.env.*)",
-      "Bash(cat .env:*)",
-      "Bash(cat .env.*:*)"
+      "Bash(cat .env)",
+      "Bash(cat .env.*)"
     ]
   },
   "hooks": {
@@ -185,13 +185,13 @@
     "ruflo-swarm@ruflo": true,
     "ruflo-console@ruflo": true,
     "ruflo-protector@ruflo": true,
-    "ruflo-core@ruflo": true,
+    "ruflo-core@ruflo": false,
     "ruflo-cost-tracker@ruflo": true,
     "ruflo-ruvllm@ruflo": true,
-    "ruflo-testgen@ruflo": true,
+    "ruflo-testgen@ruflo": false,
     "ruflo-security-audit@ruflo": true,
     "ruflo-rag-memory@ruflo": true,
-    "ruflo-intelligence@ruflo": true
+    "ruflo-intelligence@ruflo": false
   },
   "extraKnownMarketplaces": {
     "ruflo": {
@@ -290,13 +290,13 @@
     },
     "adr": {
       "autoGenerate": true,
-      "directory": "/docs/adr",
+      "directory": "docs/adr",
       "template": "madr"
     },
     "ddd": {
       "trackDomains": true,
       "validateBoundedContexts": true,
-      "directory": "/docs/ddd"
+      "directory": "docs/ddd"
     },
     "security": {
       "autoScan": true,
