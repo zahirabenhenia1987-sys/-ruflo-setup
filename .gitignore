@@ -12,3 +12,9 @@
 .swarm/*.ruvector
 *.bak-ruflo-*
 .claude/settings.local.json
+# Runtime state written by ruflo commands (machine-specific)
+.claude-flow/policy/
+.claude-flow/harness-active-policy.json
+.claude/.proven-config-version
+.claude/proven-config.json
+.swarm/model-router-state.json
