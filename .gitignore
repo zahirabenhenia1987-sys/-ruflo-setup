@@ -1,0 +1,14 @@
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# Local runtime databases and backups (recreated by `ruflo init` / at runtime)
+.swarm/*.db
+.swarm/*.db.*
+.swarm/*.ruvector
+*.bak-ruflo-*
+.claude/settings.local.json
