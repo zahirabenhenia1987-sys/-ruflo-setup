@@ -2,7 +2,7 @@
 name: github-project-management
 description: |
   Comprehensive GitHub project management with swarm-coordinated issue tracking, project board automation, and sprint planning
-allowed-tools: "mcp__github__*, mcp__claude-flow__*, Bash, Read, Write, TodoWrite"
+allowed-tools: "mcp__github__*, mcp__claude-flow__swarm_status, mcp__claude-flow__task_list, mcp__claude-flow__task_status, mcp__claude-flow__memory_search, Bash, Read, Write, TodoWrite"
 ---
 
 # GitHub Project Management

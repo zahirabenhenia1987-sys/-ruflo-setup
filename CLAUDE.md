@@ -183,6 +183,10 @@ npx @claude-flow/cli@3.85.6 hooks worker dispatch --trigger audit
 ## Agents
 
 **Core**: `coder`, `reviewer`, `tester`, `planner`, `researcher`
+
+Plugin agents are namespaced: start them as `ruflo-core:coder`, `ruflo-core:reviewer`,
+`ruflo-core:researcher` and `ruflo-testgen:tester`. Other names in this section that
+are not in `.claude/agents/` or an enabled plugin fall back to `general-purpose`.
 **Architecture**: `system-architect`, `backend-dev`, `mobile-dev`
 **Security**: `security-architect`, `security-auditor`
 **Performance**: `performance-engineer`, `perf-analyzer`
