@@ -21,3 +21,5 @@
 # Per-machine status written by ruflo mod plugins
 .claude-flow/*-mod/
 .claude-flow/mods/session.json
+.claude-flow/agents/
+.claude-flow/swarm/
