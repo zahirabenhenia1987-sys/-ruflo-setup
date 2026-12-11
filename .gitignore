@@ -18,3 +18,6 @@
 .claude/.proven-config-version
 .claude/proven-config.json
 .swarm/model-router-state.json
+# Per-machine status written by ruflo mod plugins
+.claude-flow/*-mod/
+.claude-flow/mods/session.json
