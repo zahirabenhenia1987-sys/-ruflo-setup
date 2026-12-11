@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "providers": [
+      {
+        "name": "ollama",
+        "enabled": true,
+        "model": "llama3.1",
+        "baseUrl": "http://localhost:11434"
+      }
+    ]
+  }
+}
