@@ -24,3 +24,4 @@
 .claude-flow/agents/
 .claude-flow/swarm/
 .claude-flow/cost/
+.swarm/*.db-*
