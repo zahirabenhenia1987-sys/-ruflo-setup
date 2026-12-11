@@ -23,3 +23,4 @@
 .claude-flow/mods/session.json
 .claude-flow/agents/
 .claude-flow/swarm/
+.claude-flow/cost/
